@@ -1,0 +1,11 @@
+.git
+.idea
+node_modules
+socket
+.containerignore
+.env
+.gitignore
+.prettierrc
+compose.yml
+Containerfile
+README.md

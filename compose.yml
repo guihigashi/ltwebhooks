@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:latest
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=${PGPASSWORD:-secret}
+      - POSTGRES_USER=${PGUSERNAME}
+      - POSTGRES_DB=${PGDATABASE}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -q -d ${PGDATABASE} -U ${PGUSERNAME}
+      retries: 3
+      timeout: 5s
+volumes:
+  postgres_data:
+    driver: local
